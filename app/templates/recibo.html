@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8" />
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        .recibo {
+            width: 80mm;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .muded {
+            color: #555;
+            font-size: 11px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        @page {
+            size: 80mm auto;
+            margin: 0;
+        }
+        @media print {
+            body {margin: 0;}
+        }
+    </style>
+</head>
+
+<body>
+    <div class="recibo">
+        <div class="center bold">{{ agency.name }}</div>
+        <div class="center">{{ agency.address }}</div>
+        <div class="center">Tel: {{ agency.phone }}</div>
+        <hr />
+
+        <div>Recibo Nº: <span class="bold">{{ receipt.number }}</span></div>
+        <div>Emitido: {{ receipt.date }}</div>
+        <div>Viajante: {{ passenger.name }}</div>
+        {% if passenger.doc %}
+        <div>Documento: {{ passenger.doc }}</div>
+        {% endif %}
+        <hr />
+
+        {% for item in items %}
+        <div class="item">
+            <div>{{ item.description }}</div>
+            <div>{{ item.amount }}</div>
+        </div>
+        {% endfor %}
+
+        <hr />
+        <div class="item">
+            <div>Subtotal</div>
+            <div>{{ totals.subtotal }}</div>
+        </div>
+        {% if totals.tax %}
+        <div class="item">
+            <div>Taxa</div>
+            <div>{{ totals.tax }}</div>
+        </div>
+        {% endif %}
+        <div class="item bold">
+            <div>Total</div>
+            <div>{{ totals.total }}</div>
+        </div>
+        <div class="item">
+            <div>Pagamento</div>
+            <div>{{ payment.method }}</div>
+        </div>
+
+        <hr />
+        {% if receipt.notes %}
+        <div>{{ receipt.notes }}</div>
+        <hr />
+        {% endif %}
+
+        <div class="center">Obrigado por viajar com {{ agency.name }}</div>
+    </div>
+</body>
+
+</html>

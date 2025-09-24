@@ -1,0 +1,28 @@
+{% block menu %}
+    <header class="row header_menu max_width">
+        <a href="{{ url_for('routes.vendedor' ) }}" class="logo">IyaExpress</a>
+        <div class="row2">
+            <div class="menu">
+            <div class="button2" id="print_btn">
+                <i class="ri-printer-line"></i>
+                <span>Inprimir</span>
+            </div>
+        </div>
+        <div class="menu">
+            <a href="/admin/viagem/" class="item_menu">
+                <i class="ri-arrow-go-back-line"></i>
+                <span>Voltar</span>
+            </a>
+        </div>
+        </div>
+    </header>
+    <script>
+
+        document.querySelector("#print_btn").addEventListener("click", function(){
+            document.querySelector(".header_menu").style.display = "none"
+            window.print()
+            document.querySelector(".header_menu").style.display = "flex"
+        })
+
+    </script>
+{% endblock %}

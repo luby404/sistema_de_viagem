@@ -1,0 +1,73 @@
+{% extends 'leyout/base.html' %}
+
+
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/vendedor.css') }}">
+<title>Painel do Vendedor</title>
+{% endblock %}
+
+
+
+{% block app %}
+{% include 'components/header.html' %}
+<div class="content column max_width" id="add_new_user">
+
+    <hr>
+
+    <div class="row">
+        <strong>Viagens Disponives ({{ dados.total }})</strong>
+
+        <form class="serach">
+            <div class="entry">
+                <select name="destino" id="">
+                    <option value="">Selecionar destino</option>
+                    {% for v in dados.lista_select %}
+                    <option value="{{ v }}">{{ v }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="button"><i class="ri-filter-line"></i></button>
+        </form>
+    </div>
+
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <td>Origen</td>
+                    <td>Destino</td>
+                    <td>Vagas</td>
+                    <td>Preço por viagem</td>
+                    <td>data e hora</td>
+                    <td>Ações</td>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in dados.lista_viagem %}
+                {% if v[2] > 0 %}
+                    <tr>
+                        <td>{{ v[0] }}</td>
+                        <td>{{ v[1] }}</td>
+                        <td>{{ v[2] }}</td>
+                        <td>{{ v[3] }}</td>
+                        <td>{{ v[4] }}</td>
+                        <td>
+                            <button 
+                                class="button" 
+                                style="max-width: 100px;"
+                                hx-get="{{ url_for('routes.new_viagen', id=v[-1] ) }}"
+                                hx-target="#add_new_user"
+                                >
+                                Selecionar
+                            </button>
+                        </td>
+                    </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

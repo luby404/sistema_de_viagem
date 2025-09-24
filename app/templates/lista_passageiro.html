@@ -1,0 +1,79 @@
+{% extends 'leyout/base.html' %}
+
+
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/vendedor.css') }}">
+<title>Painel do Vendedor</title>
+{% endblock %}
+
+
+
+{% block app %}
+{% include 'components/header_detalhes.html' %}
+<div class="content column max_width" id="add_new_user">
+    <hr>
+
+    <div class="label_frame">
+        <div class="row">
+            <h3>IyaExpress</h3>
+            <p>Nome da empresa</p>
+        </div>
+        <div class="row">
+            
+            <div class="entry column">
+                <strong>Rota</strong>
+                <span>{{ dados.rota }}</span>
+            </div>
+            <div class="entry column">
+                <strong>Data da viagem</strong>
+                <span>{{ dados.data }}</span>
+            </div>
+            <div class="entry column">
+                <strong>Onibus</strong>
+                <span>{{ dados.onibus }}</span>
+            </div>
+            <div class="entry column">
+                <strong>Motorista</strong>
+                <span>{{ dados.motorista }}</span>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    <h3>Lista de Passageitos</h3>
+
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <td>Passagem</td>
+                    <td>Nome</td>
+                    <td>Telefone</td>
+                    <td>Status do passagem</td>
+                    <td>data e hora</td>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in dados.lista_passageiros %}
+                <tr>
+                    <td>#{{ v[0] }}</td>
+                    <td>{{ v[1] }}</td>
+                    <td>{{ v[2] }}</td>
+                    <td>{{ v[3] }}</td>
+                    <td>{{ v[4] }}</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="column" style="text-align: center;">
+        <strong style="font-size: .8rem;">Sistema IyaExpress</strong>
+        <p style="font-size: .8rem;">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus expedita corporis enim eaque. Unde voluptatem
+            vitae culpa.
+        </p>
+    </div>
+</div>
+{% endblock %}

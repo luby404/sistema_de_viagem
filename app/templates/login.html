@@ -1,0 +1,33 @@
+{% extends 'leyout/base.html' %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <title>Login</title>
+{% endblock %}
+
+{% block app %}
+    
+<div class="auth">
+    <form class="form_login column" action="{{ url_for('routes.login' ) }}" method="post" >
+        <div class="title"><h3>Login</h3></div>
+        <div class="entry column">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="seu email" required>
+        </div>
+        <div class="entry column">
+            <span>Senha</span>
+            <input type="password" name="senha" placeholder="sua senha" required>
+        </div>
+        <div class="entry column">
+            {% set message = get_flashed_messages() %}
+            {% if message %}
+                <span class="message erro">{{ message[0] }}</span>
+            {% endif %}
+        </div>
+        <div class="entry column">
+            <button class="button">
+                <span>Entrar</span>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

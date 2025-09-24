@@ -1,0 +1,54 @@
+.header_passagen {
+    background-color: var(--primaria);
+    color: var(--text2);
+
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.header_passagen .logo {
+    text-decoration: none;
+    color: var(--text2);
+
+}
+
+.header_passagen .menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu a.iten_menu {
+    text-decoration: none;
+    color: var(--text2);
+
+    position: relative;
+}
+.menu a.iten_menu:hover span {
+    display: flex;
+    position: absolute;
+    top: 35px;
+    background-color: var(--primaria);
+
+    font-size: .8rem;
+    padding: 10px;
+    border-radius: 0 10px 10px 10px;
+
+    z-index: 9;
+
+
+}
+
+
+.menu a.iten_menu span {
+    display: none;
+}
+
+.form_sell_passagen {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20PX;
+}
+
+

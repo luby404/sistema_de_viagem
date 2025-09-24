@@ -1,0 +1,62 @@
+{% extends 'admin/master.html' %}
+
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/remix/remixicon.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+
+<div class="content">
+    <div class="list_cards">
+
+        <div class="card_x row">
+            <div class="infos column">
+                <strong>{{ dados.motoristas }}</strong>
+                <span>Total de Motoristas</span>
+            </div>
+            <i class="ri-group-line"></i>
+        </div>
+        <div class="card_x row">
+            <div class="infos column">
+                <strong>{{ dados.onibus }}</strong>
+                <span>Total de Onibus</span>
+            </div>
+            <i class="ri-bus-fill"></i>
+        </div>
+        <div class="card_x row">
+            <div class="infos column">
+                <strong>{{ dados.rotas }}</strong>
+                <span>Total de Rotas</span>
+            </div>
+            <i class="ri-route-line"></i>
+        </div>
+        <div class="card_x row">
+            <div class="infos column">
+                <strong>{{ dados.v_pendentes }}</strong>
+                <span>Viagens Pendentes</span>
+            </div>
+            <i class="ri-calendar-schedule-line"></i>
+        </div>
+        <div class="card_x row">
+            <div class="infos column">
+                <strong>{{ dados.v_pendentes }}</strong>
+                <span>Viagens em andamento</span>
+            </div>
+            <i class="ri-calendar-event-line"></i>
+        </div>
+
+        <div class="card_x row">
+            <div class="infos column">
+                <strong>{{ dados.lucro }}</strong>
+                <span>Lucros da semana</span>
+            </div>
+            <i class="ri-line-chart-line"></i>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

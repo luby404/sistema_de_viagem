@@ -1,0 +1,93 @@
+{% set message = get_flashed_messages(with_categories=True) %}
+
+{% if message %}
+<div class="message row {{ message[0][0] }}" id="message">
+    <div class="content_message">
+        <p>
+            {{ message[0][1] }}
+        </p>
+    </div>
+    <i class="ri-close-line btn_modal_close" id="btn_hide_modal" onclick="hide_modal()"></i>
+</div>
+{% endif %}
+
+<div class="label_frame">
+    <span class="frame_text">Dados da Passageiro</span>
+
+    <form action="" class="form_control_input" hx-post="{{ url_for('routes.new_viagen', id=viagen._id ) }}"
+        hx-trigger="submit" hx-target="#add_new_user">
+        <div class="entry column">
+            <span>Nome</span>
+            <input type="text" name="nome" required placeholder="Nome do passageiro">
+        </div>
+        <div class="entry column">
+            <span>Telefone</span>
+            <input type="number" name="telefone" required placeholder="Telefone do passageiro">
+        </div>
+        <div class="entry column">
+            <span></span>
+            <span></span>
+            <div class="row">
+                <button class="button">
+                    <span>Cadastrar</span>
+                </button>
+                <button class="button2" type="reset">
+                    <span>Limpar</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="label_frame">
+    <span class="frame_text">Detalhes da viagem</span>
+
+    <div class="row">
+        <div class="entry column">
+            <strong>Origen</strong>
+            <span>{{ viagen.origem }}</span>
+        </div>
+        <div class="entry column">
+            <strong>Destino</strong>
+            <span>{{ viagen.destinho }}</span>
+        </div>
+        <div class="entry column">
+            <strong>Vagas Disponives</strong>
+            <span>{{ viagen.vagas }}</span>
+        </div>
+        <div class="entry column">
+            <strong>Data e hora</strong>
+            <span>{{ viagen.data }}</span>
+        </div>
+        <div class="entry column">
+            <strong>Valor da viagem</strong>
+            <span>{{ viagen.valor }}</span>
+        </div>
+    </div>
+</div>
+
+
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <td>Nome</td>
+                <td>Telefone</td>
+                <td>Rota</td>
+                <td>Preço</td>
+                <td>data e hora</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in viagen.passageiros %}
+            <tr>
+                <td>{{ v[0] }}</td>
+                <td>{{ v[1] }}</td>
+                <td>{{ v[2] }}</td>
+                <td>{{ v[3] }}</td>
+                <td>{{ v[4] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

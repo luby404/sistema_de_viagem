@@ -1,0 +1,15 @@
+{% block menu %}
+    <header class="row header_menu max_width">
+        <a href="{{ url_for('routes.vendedor' ) }}" class="logo">IyaExpress</a>
+        <div class="menu">
+            <a href="{{ url_for('routes.vendedor' ) }}" class="iten_menu">
+                <i class="ri-calendar-event-line"></i>
+                <span>Passagen</span>
+            </a>
+            <a href="{{ url_for('routes.logout' ) }}" class="iten_menu">
+                <i class="ri-logout-box-r-line"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+    </header>
+{% endblock %}

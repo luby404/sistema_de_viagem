@@ -1,0 +1,19 @@
+.label_frame {
+    border: 2px solid var(--gelo);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 10px;
+}
+
+.label_frame .frame_text {
+    font-weight: bold;
+}
+
+.form_control_input {
+    display: grid;
+    grid-template-columns: 4fr 2fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
